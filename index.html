@@ -28,17 +28,20 @@
     <!-- 오늘의 캐롤 미니 플레이어 -->
     <div class="carol-player">
       <div class="carol-left">
-        <span class="carol-badge">♫ 오늘의 캐롤</span>
-        <strong id="carolTitle">울면 안 돼 (Santa Claus Is Coming to Town)</strong>
+        <span class="carol-badge">♫ 크리스마스 BGM</span>
+        <strong id="carolTitle">Christmas Music · Loop</strong>
       </div>
       <div class="carol-lyric-box">
-        <span id="carolLyric">♪ 울면 안 돼~ 울면 안 돼~ 산타 할아버지는 우는 아이에겐 선물을 안 주신대 ♪</span>
+        <span id="carolLyric">♪ 재생 버튼을 누르면 사이트를 둘러보는 동안 음악이 계속 나와요 ♪</span>
       </div>
       <div class="carol-controls">
-        <button class="mini-btn" id="carolPlayBtn">▶ 재생</button>
-        <button class="mini-btn" id="carolNextBtn">⏭ 다음곡</button>
+        <button class="mini-btn" id="carolPlayBtn" type="button" aria-pressed="false">▶ 재생</button>
+        <span class="carol-loop-note">↻ 반복 재생</span>
       </div>
     </div>
+    <audio id="carolAudio" preload="metadata" loop>
+      <source src="music/tatamusic-christmas-christmas-music-641388.mp3" type="audio/mpeg" />
+    </audio>
 
     <!-- 흐르는 공지 -->
     <div class="marquee-bar">

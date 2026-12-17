@@ -24,67 +24,32 @@ function showToast(msg) {
   }, 2200);
 }
 
-// 오늘의 캐롤 플레이어
-const carols = [
-  {
-    title: "울면 안 돼 (Santa Claus Is Coming to Town)",
-    lyrics: [
-      "♪ 울면 안 돼~ 울면 안 돼~ 산타 할아버지는 우는 아이에겐 선물을 안 주신대 ♪",
-      "♪ 오늘 밤에 다녀가신대~ 누가 착한 아이인지 누가 나쁜 아이인지 ♪",
-      "♪ 오늘 밤에 찾아오신대~ 마스크 쓰고 깔끔하게 오신대! ♪"
-    ]
-  },
-  {
-    title: "징글벨 (Jingle Bells)",
-    lyrics: [
-      "♪ 흰 눈 사이로 썰매를 타고 달리는 기분 상쾌도 하다 ♪",
-      "♪ 종이 울려서 장단 맞추니 흥겨워서 소리 높여 노래 부르자 ♪",
-      "♪ 징글벨 징글벨 종소리 울려~ 우리 집에 진짜 산타가 온다네 ♪"
-    ]
-  },
-  {
-    title: "창밖을 보라",
-    lyrics: [
-      "♪ 창밖을 보라 흰 눈이 내린다~ 창밖을 보라 찬 겨울이 왔다 ♪",
-      "♪ 썰매를 타는 어린애들아 발이 시려도 재미가 있다 ♪",
-      "♪ 트리 설치도 다 해주고 가는 산타 출장샵 최고다~ ♪"
-    ]
-  }
-];
-
-let carolIdx = 0;
-let lyricIdx = 0;
-let isPlaying = false;
-let lyricTimer = null;
-
-const carolTitleEl = document.getElementById("carolTitle");
+// A single looping audio element keeps playing while visitors browse this page.
+const carolAudio = document.getElementById("carolAudio");
 const carolLyricEl = document.getElementById("carolLyric");
 const carolPlayBtn = document.getElementById("carolPlayBtn");
-const carolNextBtn = document.getElementById("carolNextBtn");
 
-function renderCarol() {
-  carolTitleEl.textContent = carols[carolIdx].title;
-  carolLyricEl.textContent = carols[carolIdx].lyrics[lyricIdx];
+function updateCarolPlayer() {
+  const isPlaying = !carolAudio.paused;
+  carolPlayBtn.textContent = isPlaying ? "⏸ 일시정지" : "▶ 재생";
+  carolPlayBtn.setAttribute("aria-pressed", String(isPlaying));
+  carolLyricEl.textContent = isPlaying
+    ? "♪ 크리스마스 음악이 흐르고 있어요 · 페이지를 둘러보세요 ♪"
+    : "♪ 재생 버튼을 누르면 사이트를 둘러보는 동안 음악이 계속 나와요 ♪";
 }
 
 carolPlayBtn.addEventListener("click", () => {
-  isPlaying = !isPlaying;
-  carolPlayBtn.textContent = isPlaying ? "⏸ 일시정지" : "▶ 재생";
-  if (isPlaying) {
-    lyricTimer = setInterval(() => {
-      lyricIdx = (lyricIdx + 1) % carols[carolIdx].lyrics.length;
-      renderCarol();
-    }, 3200);
+  if (carolAudio.paused) {
+    carolAudio.play().catch((error) => {
+      console.error("Could not play the Christmas music.", error);
+      showToast("음악을 재생할 수 없어요. 잠시 후 다시 시도해 주세요.");
+    });
   } else {
-    clearInterval(lyricTimer);
+    carolAudio.pause();
   }
 });
-
-carolNextBtn.addEventListener("click", () => {
-  carolIdx = (carolIdx + 1) % carols.length;
-  lyricIdx = 0;
-  renderCarol();
-});
+carolAudio.addEventListener("play", updateCarolPlayer);
+carolAudio.addEventListener("pause", updateCarolPlayer);
 
 // 상품 데이터
 const products = [
@@ -695,7 +660,6 @@ applyDiscountBtn.addEventListener("click", () => {
   showToast("💌 산타에게 메시지가 전달되어 20% 할인이 적용되었습니다!");
 });
 
-renderCarol();
 renderProducts();
 renderDetail();
 renderBestPhotoReviews();

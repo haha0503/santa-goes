@@ -142,7 +142,14 @@ body {
 
 .carol-controls {
   display: flex;
+  align-items: center;
   gap: 4px;
+}
+
+.carol-loop-note {
+  color: #ffeaa7;
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 .mini-btn {
