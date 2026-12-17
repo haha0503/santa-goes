@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>★☆ 산타가 간다! 2004 메리크리스마스 출장샵 ☆★</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 화면 전체에 내리는 눈 효과 -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="wrap">
+    <!-- 상단 미니 유틸 바 -->
+    <div class="top-util">
+      <span>★☆ 즐겨찾기 추가 | 오늘 방문자 <strong>1,225</strong> | 전체 <strong>200,412</strong> ☆★</span>
+      <div class="util-links">
+        <button type="button" class="util-btn" id="openCartTopBtn">
+          🛒 장바구니(<strong id="cartCountTop">0</strong>)
+        </button>
+        <a href="#reviewSection">베스트 후기</a>
+      </div>
+    </div>
+
+    <!-- 오늘의 캐롤 미니 플레이어 -->
+    <div class="carol-player">
+      <div class="carol-left">
+        <span class="carol-badge">♫ 오늘의 캐롤</span>
+        <strong id="carolTitle">울면 안 돼 (Santa Claus Is Coming to Town)</strong>
+      </div>
+      <div class="carol-lyric-box">
+        <span id="carolLyric">♪ 울면 안 돼~ 울면 안 돼~ 산타 할아버지는 우는 아이에겐 선물을 안 주신대 ♪</span>
+      </div>
+      <div class="carol-controls">
+        <button class="mini-btn" id="carolPlayBtn">▶ 재생</button>
+        <button class="mini-btn" id="carolNextBtn">⏭ 다음곡</button>
+      </div>
+    </div>
+
+    <!-- 흐르는 공지 -->
+    <div class="marquee-bar">
+      <marquee scrollamount="4">
+        ★ [공지] 2026년 12월 한정 예약 오픈! ★ 루돌프는 전혀 무섭지 않아요! ★ 방역(마스크 착용)과 트리 설치는 상품 상세 칸의 [추가 옵션]에서 체크해주세요! ★ 산타에게 메시지 쓰면 20% 할인! ★
+      </marquee>
+    </div>
+
+    <!-- 사이트 헤더 & 네비게이션 -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="since-tag">SINCE 2004 · 공식 인증 출장샵</span>
+          <h1>🎅 산타가 간다! 크리스마스 출장샵</h1>
+          <p class="tagline">“올겨울, 그 시절 감성 그대로 진짜 산타가 집 앞까지 찾아갑니다..☆”</p>
+        </div>
+        <div class="header-side-note">
+          <p><strong>[영업시간]</strong> 12/20 ~ 12/25</p>
+          <p><strong>[출동지역]</strong> 전국 어디든 OK</p>
+          <p><strong>[정품확인]</strong> 사칭 산타 방지 완료</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#introSection">고민 타파</a>
+        <a href="#productSection">출장 상품 LIST</a>
+        <a href="#detailSection">상품 상세/후기</a>
+        <a href="#maskCheckSection">마스크 착용 확인</a>
+        <a href="#santaMsgSection">20% 할인 메시지</a>
+        <a href="#treeSection">트리 설치 안내</a>
+        <a href="#reviewSection">베스트 후기</a>
+      </nav>
+    </header>
+
+    <!-- 고민 인트로 -->
+    <section class="panel" id="introSection">
+      <h2 class="panel-title">▣ 혹시 올해 크리스마스도 이런 고민 중이신가요?</h2>
+      <div class="story-grid">
+        <div class="story-card">
+          <img src="images/고민하는 남성.png" alt="고민하는 남성" />
+          <p>“맨날 똑같은 저녁… 특별한 이벤트 없을까?”</p>
+        </div>
+        <div class="story-card">
+          <img src="images/고민하는 여성.png" alt="고민하는 여성" />
+          <p>“트리도 달아야 하는데 너무 귀찮아ㅠㅠ”</p>
+        </div>
+        <div class="story-card">
+          <img src="images/날짜 기다리는 남성.png" alt="날짜 기다리는 남성" />
+          <p>“예약일만 달력에 동그라미 치고 기다리는 중!”</p>
+        </div>
+        <div class="story-card">
+          <img src="images/날짜 기다리는 여성.png" alt="날짜 기다리는 여성" />
+          <p>“진짜 산타가 우리 집에 온다고?!”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상품 목록 -->
+    <section class="panel" id="productSection">
+      <h2 class="panel-title">▣ 출장 상품 LIST (상품을 누르면 아래 상세 소개 & 후기 칸으로 이동합니다!)</h2>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- 상품 상세 소개 칸 -->
+    <section class="panel detail-panel" id="detailSection">
+      <h2 class="panel-title" id="detailTitle">▣ 상품 상세 소개</h2>
+      <div class="detail-body">
+        <div class="detail-img-wrap">
+          <img id="detailImg" src="images/달려가는 산타.png" alt="상품 이미지" />
+          <div id="detailExtraControls" class="extra-controls"></div>
+        </div>
+        <div class="detail-info">
+          <div class="detail-tag" id="detailTag">BEST 인기</div>
+          <h3 id="detailName">달려가는 기본 산타 출장</h3>
+          <p class="detail-price" id="detailPrice">89,000원</p>
+          <p class="detail-desc" id="detailDesc"></p>
+          <div class="detail-highlight" id="detailHighlight"></div>
+
+          <div class="option-box">
+            <div class="option-title">▼ 추가 옵션 선택</div>
+            <label>
+              <input type="checkbox" id="optMask" checked />
+              😷 <strong>방역 산타 옵션</strong> — 산타 KF94 마스크 착용 후 방문 (무료 · 강추!)
+            </label>
+            <label>
+              <input type="checkbox" id="optTree" />
+              🎄 <strong>트리 설치 풀세트</strong> — 트리 본체 + 소품 + 전문 설치 (+65,000원)
+            </label>
+            <label>
+              <input type="checkbox" id="optDoll" />
+              🧸 <strong>추억의 산타 인형</strong> — 한정판 레트로 인형 추가 (+29,000원)
+            </label>
+          </div>
+
+          <div class="total-bar">
+            예상 결제 금액: <strong id="totalPrice">89,000원</strong>
+          </div>
+          <div class="btn-row">
+            <button class="retro-btn green" id="addCartBtn">🛒 장바구니 담기</button>
+            <button class="retro-btn red" id="reserveBtn">🎁 바로 예약하기</button>
+            <button class="retro-btn" id="scrollListBtn">▲ 상품 목록으로</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상품별 가상 후기 게시판 -->
+      <div class="product-reviews">
+        <div class="review-header-row">
+          <h4 id="reviewBoxTitle">▣ 이 상품의 생생 후기</h4>
+          <span class="review-hint">※ 후기를 클릭하면 긴 상세 글과 담당자·작성자 답글을 볼 수 있어요!</span>
+        </div>
+        <div id="productReviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- 아담한 옆배치 마스크 착용 확인 섹션 (하트 뿜뿜!) -->
+    <section class="panel" id="maskCheckSection">
+      <h2 class="panel-title">▣ 혹시… 산타가 병을 옮길까 봐 무서우신가요?</h2>
+      <div class="mask-compact-row">
+        <div class="mask-img-card" id="maskCard" title="클릭해보세요!">
+          <img id="maskSantaImg" src="images/마스크 쓴 산타1.png" alt="마스크 쓴 산타1" />
+          <span class="tap-badge">눌러보세요!</span>
+          <div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
+        </div>
+        <div class="mask-dialogue-box">
+          <div class="mask-speaker" id="maskSpeaker">산타 할아버지 (마스크 착용 1컷)</div>
+          <p class="mask-dialogue" id="maskDialogue"></p>
+          <p class="mask-tip">※ 산타 이미지를 누르면 마스크 쓴 채로 활짝 웃는 모습과 함께 하트가 뿜뿜 나옵니다 💗</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 산타에게 보내는 메시지 (20% 할인 이벤트) -->
+    <section class="panel" id="santaMsgSection">
+      <h2 class="panel-title">▣ 산타에게 보내는 메시지 작성하고 20% 할인받기!</h2>
+      <div class="santa-msg-box">
+        <p class="msg-desc">
+          산타 할아버지께 전하고 싶은 소원이나 응원 메시지를 남기면 <strong>전체 금액 20% 즉시 할인</strong>이 적용됩니다! 🎁
+        </p>
+        <textarea
+          id="santaMessageInput"
+          rows="3"
+          placeholder="예) 산타 할아버지! 올겨울에도 감기 조심하시고 행복한 크리스마스 보내세요!"
+        ></textarea>
+        <div class="msg-action-row">
+          <button type="button" class="retro-btn red" id="applyDiscountBtn">
+            💌 메시지 보내고 20% 할인 받기
+          </button>
+          <span id="discountStatus" class="discount-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 트리 설치 안내 -->
+    <section class="panel" id="treeSection">
+      <h2 class="panel-title">▣ 트리 설치도 한 번에 해결해 드립니다!</h2>
+      <div class="story-grid three">
+        <div class="story-card">
+          <img src="images/트리.png" alt="트리" />
+          <h4>기본 트리 본체</h4>
+          <p>풍성한 150cm 고급 트리</p>
+        </div>
+        <div class="story-card">
+          <img src="images/트리 소품.png" alt="트리 소품" />
+          <h4>트리 소품 풀세트</h4>
+          <p>오너먼트 · 전구 · 별 장식 완비</p>
+        </div>
+        <div class="story-card">
+          <img src="images/트리 설치.png" alt="트리 설치" />
+          <h4>방문 전문 설치</h4>
+          <p>상세 칸 [추가 옵션]에서 +65,000원</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 전체 고객 베스트 후기 -->
+    <section class="panel" id="reviewSection">
+      <h2 class="panel-title">▣ 다녀간 고객님들의 100% 리얼 포토 후기 (카드를 눌러 상세 보기!)</h2>
+      <div class="story-grid" id="bestPhotoReviewGrid"></div>
+    </section>
+
+    <footer class="retro-footer">
+      <p>상호: 산타가 간다 출장샵 | 대표: 김산타 | 고객센터: 1225-2004</p>
+      <p class="tiny">Copyright ⓒ 2004-2026 산타가 간다 출장샵. 본 사이트는 가상의 쇼핑몰 컨셉 페이지입니다.</p>
+    </footer>
+  </div>
+
+  <!-- 우측 하단 플로팅 장바구니 & TOP 버튼 -->
+  <div class="floating-dock">
+    <button type="button" class="dock-btn cart" id="openCartFloatBtn">
+      🛒 장바구니 <span id="cartCountFloat">0</span>
+    </button>
+    <button type="button" class="dock-btn top" id="goTopBtn">▲ TOP</button>
+  </div>
+
+  <!-- 장바구니 모달 -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal-box cart-modal-box">
+      <div class="modal-header">
+        <h3>🛒 내 장바구니</h3>
+        <button type="button" class="modal-close" id="closeCartBtn">✕</button>
+      </div>
+      <div id="cartItemsWrap" class="cart-items-wrap"></div>
+      <div class="cart-total-row">
+        <span>총 예상 결제 금액</span>
+        <strong id="cartTotalPrice">0원</strong>
+      </div>
+      <div class="btn-row center">
+        <button type="button" class="retro-btn red" id="checkoutCartBtn">🎁 장바구니 전체 예약하기</button>
+        <button type="button" class="retro-btn" id="clearCartBtn">비우기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 후기 상세 보기 모달 -->
+  <div class="modal-backdrop" id="reviewModal" hidden>
+    <div class="modal-box review-modal-box">
+      <div class="modal-header">
+        <h3 id="rmProductTitle">후기 상세 보기</h3>
+        <button type="button" class="modal-close" id="closeReviewBtn">✕</button>
+      </div>
+      <div class="rm-body">
+        <div class="rm-top">
+          <img id="rmImg" src="images/달려가는 산타.png" alt="후기 이미지" />
+          <div class="rm-meta">
+            <div class="rm-stars" id="rmStars">★★★★★</div>
+            <div class="rm-user"><strong id="rmUser"></strong> <span id="rmDate"></span></div>
+            <div class="rm-opt" id="rmOpt"></div>
+          </div>
+        </div>
+        <div class="rm-full-text" id="rmFullText"></div>
+
+        <div class="reply-box manager">
+          <div class="reply-badge">🎅 담당자 답글 (산타가 간다 운영팀)</div>
+          <p id="rmManagerReply"></p>
+        </div>
+
+        <div class="reply-box author">
+          <div class="reply-badge author-badge" id="rmAuthorReplyBadge">↳ 작성자 재답글</div>
+          <p id="rmAuthorReply"></p>
+        </div>
+      </div>
+      <div class="btn-row center">
+        <button type="button" class="retro-btn green" id="closeReviewBottomBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 예약 확인 모달 -->
+  <div class="modal-backdrop" id="reserveModal" hidden>
+    <div class="modal-box">
+      <h3>★ 예약 접수 완료! ★</h3>
+      <p id="modalSummary"></p>
+      <button class="retro-btn red" id="closeModalBtn">확인</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
